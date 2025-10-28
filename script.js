@@ -15,17 +15,22 @@
   });
 
   cw1.addEventListener("click", function () {
-    fetch("https://jsonplaceholder.typicode.com/posts")
-      .then((response) => response.json())
-      .then((array) => {
-        const list = array
-          .map(
-            (post) =>
-              `<li><strong>${post.title}</strong><p>${post.body}</p></li>`,
-          )
-          .join("");
-        answer.innerHTML = `<ul>${list}</ul>`;
-      });
+    answer.textContent = "Loading...";
+    setTimeout(
+      () =>
+        fetch("https://jsonplaceholder.typicode.com/posts")
+          .then((response) => response.json())
+          .then((array) => {
+            const list = array
+              .map(
+                (post) =>
+                  `<li><strong>${post.title}</strong><p>${post.body}</p></li>`,
+              )
+              .join("");
+            answer.innerHTML = `<ul>${list}</ul>`;
+          }),
+      1000,
+    );
   });
 
   cw2.addEventListener("click", function () {
