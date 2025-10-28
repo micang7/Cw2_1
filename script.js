@@ -34,7 +34,16 @@
   });
 
   cw2.addEventListener("click", function () {
-    //TODO
+    answer.textContent = "Loading...";
+    setTimeout(
+      () =>
+        fetch("https://jsonplaceholder.typicode.com/posts/1")
+          .then((response) => response.json())
+          .then((post) => {
+            answer.innerHTML = `<h3>${post.title}</h3><p>${post.body}</p>`;
+          }),
+      1000,
+    );
   });
 
   cw3.addEventListener("click", function () {
