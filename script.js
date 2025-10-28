@@ -47,6 +47,25 @@
   });
 
   cw3.addEventListener("click", function () {
-    //TODO
+    answer.textContent = "Processing...";
+    setTimeout(
+      () =>
+        fetch("https://jsonplaceholder.typicode.com/posts", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: "Metoda post",
+            body: "Metoda post pozwala przekazywać dane",
+            userId: 1,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            answer.innerHTML = `<p>Dodano nowy post o ID = ${data.id}</p><h3>${data.title}</h3><p>${data.body}</p>`;
+          }),
+      1000,
+    );
   });
 })();
